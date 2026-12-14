@@ -7,7 +7,7 @@ type AdminItem=Article;
 function emptyArticle():Partial<AdminItem>{
   return {
     title:"",slug:"",excerpt:"",content:"",category:"Perspectives",
-    author:"Yash",status:"draft",cover_image_url:"",meta_title:"",
+    author:"Editorial Team",status:"draft",cover_image_url:"",meta_title:"",
     meta_description:"",read_time_minutes:5,featured_on_homepage:false
   };
 }
@@ -164,8 +164,8 @@ export function AdminWorkspace({initial,canPublish}:{initial:AdminItem[];canPubl
                 <input value={article.category||""} onChange={e=>update("category",e.target.value)} placeholder="Perspectives"/>
               </label>
               <label className="admin-field">Author
-                <select value={article.author||"Yash"} onChange={e=>update("author",e.target.value)}>
-                  <option value="Yash">Yash</option><option value="Ata Shaikh">Ata Shaikh</option><option value="Snehil Srivastava">Snehil Srivastava</option>
+                <select value={article.author||"Editorial Team"} onChange={e=>update("author",e.target.value)}>
+                  <option value="Nancy">Nancy</option><option value="Editorial Team">Editorial Team</option>
                 </select>
               </label>
               <label className="admin-field">Publication status

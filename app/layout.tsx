@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./responsive.css";
+import { SOCIAL_PROFILE_URLS } from "@/lib/social-links";
 
 const siteUrl="https://miidasu.co";
 
@@ -45,7 +46,8 @@ const siteSchema={
       "@id":"https://miidasu.co/#organization",
       "name":"Miidasu",
       "url":"https://miidasu.co/",
-      "logo":{"@type":"ImageObject","url":"https://miidasu.co/icon-192.png"}
+      "logo":{"@type":"ImageObject","url":"https://miidasu.co/icon-192.png"},
+      "sameAs":SOCIAL_PROFILE_URLS
     }
   ]
 };

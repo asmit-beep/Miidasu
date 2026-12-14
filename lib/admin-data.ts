@@ -50,6 +50,7 @@ export async function saveAdminArticle(value:unknown):Promise<Article>{
   for(const field of ["excerpt","content","meta_title","meta_description","category","author","cover_image_url"]){
     payload[field]=String(payload[field]??"");
   }
+  if (payload.author!=="Nancy" && payload.author!=="Editorial Team") payload.author="Editorial Team";
   const cover=String(payload.cover_image_url||"").trim();
   if(cover){
     let parsed:URL;

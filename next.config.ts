@@ -12,7 +12,9 @@ const nextConfig:NextConfig={
   async redirects(){
     return [
       {source:"/authors/nikita",destination:"/authors/nancy",permanent:true},
-      {source:"/authors/nikita/",destination:"/authors/nancy/",permanent:true}
+      {source:"/authors/nikita/",destination:"/authors/nancy/",permanent:true},
+      {source:"/authors/yash",destination:"/authors/",permanent:true},
+      {source:"/authors/snehil",destination:"/authors/",permanent:true}
     ];
   }
 };

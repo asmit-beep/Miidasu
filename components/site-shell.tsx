@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SOCIAL_LINKS } from "@/lib/social-links";
 
 export function SiteHeader({current}:{current?:"home"|"blog"|"about"|"authors"}) {
   return (
@@ -60,6 +61,7 @@ export function SiteFooter() {
             <a className="footer-brand" href="/">miidasu<span>.</span></a>
             <p>Independent ideas, explainers, and perspectives on modern work, technology, and the systems around them.</p>
             <a className="footer-email" href="mailto:hello@miidasu.co">hello@miidasu.co</a>
+            <nav className="footer-social-links" aria-label="Social profiles">{SOCIAL_LINKS.map(item=><a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</nav>
           </div>
 
           <div className="footer-col">
