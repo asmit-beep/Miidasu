@@ -22,8 +22,7 @@ export function readLabel(minutes:number|null|undefined){
 export function authorSlug(author:string){
   const a=author.trim().toLowerCase();
   if(a==="nancy"||a==="nikita")return "nancy";
-  if(a.includes("snehil"))return "snehil";
-  if(a.includes("yash"))return "yash";
+  if(a==="editorial team"||a==="miidasu editorial team")return "editorial-team";
   return "";
 }
 

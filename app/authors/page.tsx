@@ -13,7 +13,7 @@ export default function AuthorsPage(){
     <header className="journal-header">
       <p className="eyebrow">MIIDASU / CONTRIBUTORS</p>
       <h1>Meet the <em>authors.</em></h1>
-      <p>Three perspectives contributing to the Miidasu journal.</p>
+      <p>Meet the voices behind the Miidasu journal.</p>
     </header>
     <section className="authors-section">
       <div className="author-grid">

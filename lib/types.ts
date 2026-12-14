@@ -2,6 +2,5 @@ export type Article={id:number;title:string;slug:string;excerpt:string;content:s
 
 export const AUTHORS=[
   {key:"nancy",name:"Nancy",bio:"Nancy contributes clear software research, comparison guides, and practical explanations for Miidasu readers."},
-  {key:"snehil",name:"Snehil Srivastava",bio:"Snehil Srivastava writes about the everyday choices that help attention find its place. The focus is practical: small adjustments that make room for clearer work and a little more presence."},
-  {key:"yash",name:"Yash",bio:"Yash looks at how perspectives change when an idea is given a small, deliberate beginning. The writing follows possibilities as they take shape, one useful step at a time."}
+  {key:"editorial-team",name:"Editorial Team",bio:"The Miidasu Editorial Team researches and publishes practical explainers, comparisons, and perspectives on modern work, technology, and learning."}
 ] as const;

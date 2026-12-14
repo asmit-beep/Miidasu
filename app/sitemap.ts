@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listPublishedSitemapArticles } from "@/lib/data";
 import { buildSitemapEntries } from "@/lib/sitemap-utils";
+import { AUTHORS } from "@/lib/types";
 
 // Always fetch fresh published rows for the sitemap, not the cached blog feed.
 // Do not allow Next.js to serve a build-time or stale sitemap after publication.
@@ -12,9 +13,7 @@ const staticPaths = [
   "/blog/",
   "/about/",
   "/authors/",
-  "/authors/yash/",
-  "/authors/nancy/",
-  "/authors/snehil/",
+  ...AUTHORS.map(author=>"/authors/"+author.key+"/"),
   "/contact/",
   "/privacy/",
   "/terms/",

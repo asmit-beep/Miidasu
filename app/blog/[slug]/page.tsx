@@ -57,7 +57,7 @@ export default async function ArticlePage({params}:{params:Promise<{slug:string}
     ...(article.cover_image_url?{"image":[article.cover_image_url]}:{}),
     "mainEntityOfPage":{"@type":"WebPage","@id":articleUrl},
     "author":{
-      "@type":"Person",
+      "@type":aSlug==="editorial-team"?"Organization":"Person",
       "name":displayAuthor,
       ...(authorUrl?{"url":authorUrl}:{})
     },
