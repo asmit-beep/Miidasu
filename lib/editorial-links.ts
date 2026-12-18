@@ -1,4 +1,4 @@
-/** Editorial link policy. Unknown sources remain follow until an editor classifies them. */
+/** Editorial link policy. External links are nofollow until a verified authority or an editor explicitly identifies a reference. */
 export type LinkPolicy = "auto" | "brand" | "reference";
 export type LinkKind = "internal" | "authority" | "brand" | "review";
 
@@ -6,20 +6,21 @@ const INTERNAL = ["miidasu.co", "miidasu-zeta.vercel.app", "miidasu-nakama8.verc
 const AUTHORITY = [
   "businesslistingmanagement.com", "businesslistingmanagement.co", "locallistingsmanagement.co", "miidasu.co",
   "google.com", "google.co.uk", "google.co.in", "google.ca", "google.com.au", "google.de",
-  "developers.google.com", "support.google.com", "schema.org", "w3.org", "ietf.org",
-  "wikipedia.org", "wikimedia.org", "doi.org", "crossref.org", "arxiv.org",
-  "who.int", "un.org", "oecd.org", "worldbank.org", "europa.eu",
-  "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "nytimes.com", "theguardian.com",
+  "schema.org", "w3.org", "ietf.org", "wikipedia.org", "wikimedia.org", "doi.org", "crossref.org", "arxiv.org",
+  "who.int", "un.org", "oecd.org", "worldbank.org", "europa.eu", "canada.ca", "acas.org.uk", "ico.org.uk",
+  "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "nytimes.com", "theguardian.com", "techcrunch.com",
   "searchengineland.com", "searchenginejournal.com", "searchenginewatch.com",
   "pewresearch.org", "nielsen.com", "statista.com", "data.gov", "nist.gov",
-  "bing.com", "microsoft.com", "apple.com", "developer.mozilla.org",
-  "github.com", "stackoverflow.com", "acm.org", "ieee.org",
+  "ada.org", "aicpa-cima.com", "ama-assn.org", "americanbar.org", "bacb.com", "avma.org",
+  "apmpindia.org", "amecorg.com", "cipd.org", "cloudsecurityalliance.org", "cncf.io",
+  "finops.org", "iso.org", "istqb.org", "sharedassessments.org", "shrm.org", "i-car.com", "dora.dev",
+  "bing.com", "bingplaces.com", "business.apple.com", "businessconnect.apple.com", "support.apple.com",
+  "learn.microsoft.com", "support.microsoft.com", "developer.mozilla.org", "docs.github.com", "stackoverflow.com",
+  "acm.org", "ieee.org", "playwright.dev", "selenium.dev", "docs.cypress.io",
+  "developers.openai.com", "help.openai.com",
 ];
 const BRANDS = [
-  "synup", "yext", "inventive", "autorfp", "storepoint", "loopio", "responsive", "rfpio", "rfp360", "ombud", "qorusdocs", "conveyor", "1up", "birdeye", "brightlocal", "uberall", "moz", "semrush",
-  "whitespark", "rioseo", "reputation", "partoo", "localfalcon", "localsearchgrid", "localclarity", "localistico", "meetsoci", "mozlocal", "dataaxle", "localeze", "foursquare", "mapquest", "neustar", "opentable",
-  "alchemer", "profound", "tryprofound", "peec", "peecai", "scrunch", "localo", "georanker", "placescout", "nightwatch", "yelp", "tripadvisor", "trustpilot", "getweave", "writesonic", "gatherup", "reviewtrackers", "podium", "soci", "chatmeter", "vendasta", "yoast",
-  "hubspot", "ahrefs", "g2", "capterra", "harness", "udemy", "edureka", "simplilearn", "coursera", "upgrad", "scaler", "intellipaat", "greatlearning", "pluralsight", "datacamp", "edx", "skillshare", "freecodecamp", "testbook",
+  "synup", "yext", "inventive", "autorfp", "storepoint", "loopio", "responsive", "rfpio", "rfp360", "ombud", "qorusdocs", "conveyor", "1up", "birdeye", "brightlocal", "uberall", "moz", "semrush", "whitespark", "rioseo", "reputation", "partoo", "localfalcon", "localsearchgrid", "localclarity", "localistico", "meetsoci", "mozlocal", "dataaxle", "localeze", "foursquare", "mapquest", "neustar", "opentable", "alchemer", "profound", "tryprofound", "peec", "peecai", "scrunch", "localo", "georanker", "placescout", "nightwatch", "yelp", "tripadvisor", "trustpilot", "getweave", "writesonic", "gatherup", "reviewtrackers", "podium", "soci", "chatmeter", "vendasta", "yoast", "hubspot", "ahrefs", "g2", "capterra", "harness", "udemy", "edureka", "simplilearn", "coursera", "upgrad", "scaler", "intellipaat", "greatlearning", "pluralsight", "datacamp", "edx", "skillshare", "freecodecamp", "testbook", "staragile", "arphie", "sifthub", "nicejob", "dealerrater", "localviking", "otterly", "yelp-support", "data-axle", "avvo", "buffer", "canva", "brownbook", "ezlocal", "hotfrog", "showmelocal", "hootsuite", "sproutsocial", "nextdoor", "facebook", "houzz", "transunion", "yellowpages", "broadly", "cccis", "connecteam", "deputy", "workvivo", "firstup", "haiilo", "hubengage", "healthgrades", "vitals", "contactmonkey", "politemail", "salesforce", "sap", "blink", "joinblink", "homebase", "joinhomebase", "maxio", "notion", "okta", "oracle", "anthropic", "perplexity", "pinmeto", "poppulo", "simpplr", "staffbase", "slack", "stripe", "twilio", "torii", "toriihq", "vertice", "zylo", "bettercloud", "intercom", "zoom", "postman", "microsoft", "apple", "amazon", "ibm", "linkedin", "webmd", "helpjuice", "cloudfront", "bbb", "gallup", "gartner"
 ];
 const GENERIC = new Set(["home", "blog", "source", "reference", "research", "study", "report", "website", "official", "support", "news", "data", "read", "docs"]);
 const domainMatches = (host: string, domain: string) => host === domain || host.endsWith("." + domain);
@@ -36,16 +37,21 @@ export function classifyLink(href: string, label = ""): LinkKind {
     const target = url.searchParams.get("q") || url.searchParams.get("url");
     if (target && /^https?:\/\//i.test(target)) {
       try { url = new URL(target); host = url.hostname.toLowerCase().replace(/\.$/, ""); } catch { return "review"; }
-    }
+    } else return "review";
   }
   if (INTERNAL.some(d => domainMatches(host, d))) return "internal";
   // Neutral directory/review pages are editorial evidence, not the vendor website.
-  if ((domainMatches(host, "g2.com") && /^\/(categories|products)\//i.test(url.pathname)) || (domainMatches(host, "capterra.com") && /^\/(directory|p)\//i.test(url.pathname))) return "authority";
+  if ((domainMatches(host, "g2.com") && /^\/(categories|products)\//i.test(url.pathname)) ||
+      (domainMatches(host, "capterra.com") && /^(?:\/(?:directory|p)\/|\/[^/]+-software\/?$)/i.test(url.pathname)) ||
+      (domainMatches(host, "gartner.com") && /^\/reviews(?:\/|$)/i.test(url.pathname)) ||
+      (domainMatches(host, "gallup.com") && /^\/workplace\//i.test(url.pathname)) ||
+      (domainMatches(host, "microsoft.com") && /\/worklab\/work-trend-index(?:\/|$)/i.test(url.pathname)) ||
+      (domainMatches(host, "linkedin.com") && /\/learn\/resources\/workplace-learning-report(?:\/|$)/i.test(url.pathname))) return "authority";
   if (AUTHORITY.some(d => domainMatches(host, d)) || /\.(?:gov|edu|mil)(?:\.[a-z]{2})?$|\.(?:gov|ac)\.[a-z]{2}$/.test(host)) return "authority";
   const parts = host.replace(/^www\./, "").split(".");
   const root = parts[parts.length - (/\.(?:co|com|org|net)\.[a-z]{2}$/.test(host) ? 3 : 2)] || "";
   const brand = normalize(root);
-  if (BRANDS.includes(brand) || BRANDS.some(b => brand === b + "app" || brand === b + "hq")) return "brand";
+  if (BRANDS.some(b => brand === normalize(b) || brand === normalize(b) + "app" || brand === normalize(b) + "hq")) return "brand";
   const anchor = normalize(label);
   const alternateBrand = brand.replace(/^(?:get|try|use|meet|join)/, "").replace(/(?:app|hq)$/, "");
   if (brand.length >= 3 && !GENERIC.has(brand) && (anchor === brand || (alternateBrand.length >= 3 && anchor === alternateBrand) || anchor === brand + "website" || anchor === "visit" + brand || anchor === brand + "pricing")) return "brand";
@@ -56,10 +62,10 @@ export function classifyLink(href: string, label = ""): LinkKind {
 export function resolveLinkRel(href: string, label: string, rel = "", policy: LinkPolicy = "auto"): string {
   const tokens = new Set(rel.trim().toLowerCase().split(/\s+/).filter(Boolean));
   const kind = classifyLink(href, label);
-  if (tokens.has("sponsored") || tokens.has("ugc")) return [...tokens].join(" ");
+  if (tokens.has("sponsored") || tokens.has("ugc")) { if (kind !== "internal" && kind !== "authority") tokens.add("nofollow"); return [...tokens].join(" "); }
   if (kind === "authority" || kind === "internal" || policy === "reference") tokens.delete("nofollow");
-  else if (policy === "brand" || kind === "brand") tokens.add("nofollow");
-  // Preserve an existing explicit nofollow on an unclassified link.
+  else tokens.add("nofollow");
+  // Unclassified external domains are conservative nofollow pending editorial review.
   return [...tokens].join(" ");
 }
 
