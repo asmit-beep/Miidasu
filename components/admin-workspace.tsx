@@ -154,6 +154,7 @@ export function AdminWorkspace({initial,canPublish}:{initial:AdminItem[];canPubl
             </div>
             {!canPublish&&<p className="admin-warning">The earlier publishing backend was removed with an expired Vercel deployment. This editor is protected and can read the article library, but saves are disabled until the privileged Supabase connection is restored. Existing published content is safe.</p>}
             {notice&&<p className="admin-notice" role="status">{notice}</p>}
+            <EditorialLinkControls value={article.content||""} onChange={value=>update("content",value)}/>
             <label className="admin-field">Article title
               <input value={article.title||""} onChange={e=>{
                 const title=e.target.value; setArticle(a=>({...a,title,slug:selected==="new"?slugify(title):a.slug}));setDirty(true);
@@ -186,7 +187,6 @@ export function AdminWorkspace({initial,canPublish}:{initial:AdminItem[];canPubl
               <button type="button" onClick={importDoc} disabled={importing}>{importing?"Importing…":"Import Doc"}</button>
             </div>
             {tab==="edit"?<textarea className="admin-markdown" value={visibleMarkdown} onChange={e=>update("content",joinMarkdownLinkPolicies(e.target.value,linkOverrides))} rows={19} spellCheck={false} placeholder="# Your article\n\nWrite in Markdown…" />:<pre className="admin-text-preview">{visibleMarkdown||"No article content yet."}</pre>}
-            <EditorialLinkControls value={article.content||""} onChange={value=>update("content",value)}/>
             <div className="admin-cover-section">
               <div className="admin-cover-head">
                 <div>

@@ -12,18 +12,24 @@ export function EditorialLinkControls({value,onChange}:{value:string;onChange:(v
     if(policy==="auto")next.delete(href);else next.set(href,policy);
     onChange(joinMarkdownLinkPolicies(body,next));
   }
-  if(!links.length)return null;
-  return <section className="admin-cover-section" aria-label="Outbound link SEO">
-    <div className="admin-cover-head"><div><strong>Outbound link SEO</strong><span>Brand links default to nofollow. Authority references stay follow. Review new sources below.</span></div></div>
-    <div style={{maxHeight:320,overflowY:"auto",display:"grid",gap:8}}>
-      {links.map(link=><div key={link.href} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,padding:"8px 0",borderBottom:"1px solid #e5e7eb"}}>
-        <div style={{minWidth:0,flex:1}}><strong style={{fontSize:13}}>{link.label}</strong><div title={link.href} style={{fontSize:12,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{link.href}</div>
-        <small>{link.kind==="authority"?"Authority · Follow":link.rel.split(/\s+/).includes("nofollow")?"Nofollow":link.kind==="review"&&!overrides.has(link.href)?"Review · Follow":"Follow"}</small></div>
+  const nofollow=links.filter(link=>link.rel.split(/\s+/).includes("nofollow")).length;
+  const review=links.filter(link=>link.kind==="review"&&!overrides.has(link.href)).length;
+  return <section id="outbound-link-seo" className="admin-link-seo" aria-label="Outbound link SEO">
+    <div className="link-seo-header">
+      <div><h3>Outbound link SEO</h3><p>Brand links are automatically nofollow. Authority and internal links stay follow.</p></div>
+      <span className="link-seo-enabled">Automatic · On</span>
+    </div>
+    <div className="link-seo-counts" aria-live="polite"><span><strong>{links.length}</strong> external</span><span><strong>{nofollow}</strong> nofollow</span><span><strong>{links.length - nofollow}</strong> follow</span>{review > 0 && <span className="link-seo-review"><strong>{review}</strong> to review</span>}</div>
+    {links.length === 0 ? <p className="link-seo-empty">No outbound links yet. Add a link or import an article and its link settings will appear here.</p> :
+    <div className="link-seo-list">
+      {links.map(link=><div key={link.href} className="link-seo-row">
+        <div className="link-seo-info"><strong>{link.label}</strong><div title={link.href}>{link.href}</div>
+        <small>{link.rel.split(/\s+/).includes("nofollow")?"Nofollow":link.kind==="authority"?"Authority · Follow":link.kind==="review"&&!overrides.has(link.href)?"Review · Follow":"Follow"}</small></div>
         {link.kind!=="authority"&&<select aria-label={"Link policy for "+link.label} value={overrides.get(link.href)||"auto"} onChange={e=>change(link.href,e.target.value as LinkPolicy)}>
           <option value="auto">Automatic</option><option value="brand">Brand (nofollow)</option><option value="reference">Reference (follow)</option>
         </select>}
       </div>)}
-    </div>
+    </div>}
   </section>;
 }
 
