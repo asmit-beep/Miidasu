@@ -16,7 +16,7 @@ const AUTHORITY = [
   "github.com", "stackoverflow.com", "acm.org", "ieee.org",
 ];
 const BRANDS = [
-  "synup", "yext", "inventive", "birdeye", "brightlocal", "uberall", "moz", "semrush",
+  "synup", "yext", "inventive", "autorfp", "storepoint", "loopio", "responsive", "rfpio", "rfp360", "ombud", "qorusdocs", "conveyor", "1up", "birdeye", "brightlocal", "uberall", "moz", "semrush",
   "whitespark", "rioseo", "reputation", "partoo", "localfalcon", "localsearchgrid", "localclarity", "localistico", "meetsoci", "mozlocal", "dataaxle", "localeze", "foursquare", "mapquest", "neustar", "opentable",
   "alchemer", "profound", "tryprofound", "peec", "peecai", "scrunch", "localo", "georanker", "placescout", "nightwatch", "yelp", "tripadvisor", "trustpilot", "getweave", "writesonic", "gatherup", "reviewtrackers", "podium", "soci", "chatmeter", "vendasta", "yoast",
   "hubspot", "ahrefs", "g2", "capterra", "harness", "udemy", "edureka", "simplilearn", "coursera", "upgrad", "scaler", "intellipaat", "greatlearning", "pluralsight", "datacamp", "edx", "skillshare", "freecodecamp", "testbook",

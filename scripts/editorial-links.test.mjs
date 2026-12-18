@@ -30,7 +30,7 @@ test("preserves authoritative references and directories while classifying cours
     const html='<a href="'+href+'" rel="noopener noreferrer">Reference</a>';
     assert.equal(applyEditorialLinkPolicy(html),html);
   }
-  for (const href of ["https://www.udemy.com/course/devops/","https://www.edureka.co/devops","https://inventive.ai/","https://alchemer.com/chatmeter/","https://newvendor.example/platform/"]) {
+  for (const href of ["https://www.udemy.com/course/devops/","https://www.edureka.co/devops","https://inventive.ai/", "https://autorfp.ai/customer-stories/example", "https://storepoint.co/docs/guides/best-store-locator-software","https://alchemer.com/chatmeter/","https://newvendor.example/platform/"]) {
     const html='<a href="'+href+'" rel="noopener noreferrer">Vendor</a>';
     assert.match(applyEditorialLinkPolicy(html),/rel="noopener noreferrer nofollow"/);
   }
