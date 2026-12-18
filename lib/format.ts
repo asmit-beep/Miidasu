@@ -1,4 +1,5 @@
 import { marked } from "marked";
+import { applyEditorialLinkPolicy, splitMarkdownLinkPolicies } from "./editorial-links";
 
 export type TocHeading = {
   id: string;
@@ -28,7 +29,7 @@ export function authorSlug(author:string){
 
 export function articleSummary(article:any,_max=210){
   const excerpt=String(article.excerpt||"").trim();
-  const fallback=String(article.content||"")
+  const fallback=splitMarkdownLinkPolicies(String(article.content||"")).body
     .replace(/^#\s+.+?\n+/,"")
     .split(/\n\s*\n/)
     .map((part:string)=>part.trim())
@@ -85,7 +86,8 @@ export function extractHeadings(markdown:string):TocHeading[]{
 }
 
 export function renderMarkdown(markdown:string){
-  const source=(markdown||"").replace(/^#\s+.+?\n+/,"");
+  const {body,overrides}=splitMarkdownLinkPolicies(markdown||"");
+  const source=body.replace(/^#\s+.+?\n+/,"");
   let rendered=String(marked.parse(source,{gfm:true,breaks:false}));
   const seen=new Map<string,number>();
 
@@ -124,7 +126,7 @@ export function renderMarkdown(markdown:string){
     return '<table class="'+tableClass+'">'+labeled+'</table>';
   });
 
-  return rendered;
+  return applyEditorialLinkPolicy(rendered, overrides);
 }
 
 export function markdownToHtml(markdown:string){
@@ -151,7 +153,7 @@ function markdownToPlainText(md:string){
 // Builds FAQ pairs from the body's own FAQ section (an H2 containing "FAQ" or "Frequently asked").
 // Questions are H3+ sub-headings or paragraphs that open with a bold question.
 export function extractFaq(markdown:string):FaqItem[]{
-  const lines=(markdown||"").replace(/\r/g,"").split("\n");
+  const lines=splitMarkdownLinkPolicies(markdown||"").body.replace(/\r/g,"").split("\n");
   const start=lines.findIndex(l=>/^##\s+/.test(l)&&/\bfaqs?\b|frequently asked/i.test(l));
   if(start<0)return [];
   let end=lines.length;
@@ -171,3 +173,4 @@ export function extractFaq(markdown:string):FaqItem[]{
     .map(i=>({question:i.question,answer:markdownToPlainText(i.parts.join("\n\n"))}))
     .filter(i=>i.question&&i.answer);
 }
+

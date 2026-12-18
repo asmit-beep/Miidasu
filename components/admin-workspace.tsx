@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { Article } from "@/lib/types";
+import { EditorialLinkControls } from "./editorial-link-controls";
+import { joinMarkdownLinkPolicies, splitMarkdownLinkPolicies } from "@/lib/editorial-links";
 
 type AdminItem=Article;
 function emptyArticle():Partial<AdminItem>{
@@ -118,6 +120,7 @@ export function AdminWorkspace({initial,canPublish}:{initial:AdminItem[];canPubl
     }catch(e){setNotice(e instanceof Error?e.message:"Unable to upload image");}
     finally{setUploadingImage(false);}
   }
+  const {body:visibleMarkdown,overrides:linkOverrides}=splitMarkdownLinkPolicies(article.content||"");
   const filtered=items.filter(a=>(a.title+" "+a.slug+" "+a.author).toLowerCase().includes(query.toLowerCase()));
   return (
     <div className="admin-app">
@@ -182,7 +185,8 @@ export function AdminWorkspace({initial,canPublish}:{initial:AdminItem[];canPubl
               <input aria-label="Google Docs link" placeholder="Paste a public Google Docs URL to import its text" value={importUrl} onChange={e=>setImportUrl(e.target.value)} />
               <button type="button" onClick={importDoc} disabled={importing}>{importing?"Importing…":"Import Doc"}</button>
             </div>
-            {tab==="edit"?<textarea className="admin-markdown" value={article.content||""} onChange={e=>update("content",e.target.value)} rows={19} spellCheck={false} placeholder="# Your article\n\nWrite in Markdown…" />:<pre className="admin-text-preview">{article.content||"No article content yet."}</pre>}
+            {tab==="edit"?<textarea className="admin-markdown" value={visibleMarkdown} onChange={e=>update("content",joinMarkdownLinkPolicies(e.target.value,linkOverrides))} rows={19} spellCheck={false} placeholder="# Your article\n\nWrite in Markdown…" />:<pre className="admin-text-preview">{visibleMarkdown||"No article content yet."}</pre>}
+            <EditorialLinkControls value={article.content||""} onChange={value=>update("content",value)}/>
             <div className="admin-cover-section">
               <div className="admin-cover-head">
                 <div>
@@ -231,3 +235,4 @@ export function AdminWorkspace({initial,canPublish}:{initial:AdminItem[];canPubl
     </div>
   );
 }
+
